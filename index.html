@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamental Plus 3 - Class 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: #4f46e5;
+            color: white;
+            border-bottom: 4px solid #312e81;
+            transform: translateY(-2px);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-front {
+            background-color: #e0e7ff;
+            color: #3730a3;
+        }
+        .flip-card-back {
+            background-color: #4f46e5;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .quiz-input {
+            border: 2px solid #cbd5e1;
+            transition: border-color 0.3s;
+        }
+        .quiz-input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        .correct { border-color: #22c55e !important; background-color: #f0fdf4; }
+        .incorrect { border-color: #ef4444 !important; background-color: #fef2f2; }
+        
+        .skill-pill {
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .skill-pill:hover {
+            transform: scale(1.05);
+        }
+        .job-zone {
+            min-height: 100px;
+            transition: all 0.3s;
+        }
+        .job-zone:hover {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="relative bg-gradient-to-br from-indigo-900 via-blue-800 to-indigo-700 text-white shadow-2xl overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-white opacity-5 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-10 -mb-10 w-40 h-40 rounded-full bg-blue-400 opacity-10 blur-2xl"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 py-10">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-6">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center bg-white/10 px-3 py-1 rounded-full text-sm font-bold tracking-wider mb-4 border border-white/20 shadow-sm backdrop-blur-sm">
+                        <i class="fas fa-university mr-2 text-yellow-300"></i> Colombo Americano Cali
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
+                        Fundamental Plus 3
+                    </h1>
+                    <h2 class="text-2xl text-blue-100 font-semibold flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <span class="bg-indigo-800/80 px-3 py-1 rounded-lg border border-indigo-400/30 text-lg shadow-inner">Unit 7</span> 
+                        <span>Class 1: Get to Work! 🚀</span>
+                    </h2>
+                </div>
+                <div class="w-full lg:w-auto bg-white/10 p-5 rounded-2xl backdrop-blur-md border border-white/20 shadow-xl max-w-lg">
+                    <h3 class="font-bold text-yellow-300 mb-3 text-lg"><i class="fas fa-bullseye mr-2"></i>Communicative Objectives:</h3>
+                    <p class="text-xs text-blue-200 mb-3 font-semibold uppercase tracking-wider">Students will be able to:</p>
+                    <ul class="text-sm space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-3 text-green-400 text-base"></i>
+                            <span><b>Share</b> personal experiences and interact with new classmates.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-3 text-green-400 text-base"></i>
+                            <span><b>Read and discuss</b> opinions on career readiness and skills.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle mt-1 mr-3 text-green-400 text-base"></i>
+                            <span><b>Discuss</b> current abilities and future plans using the present perfect.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 mt-8">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-2xl shadow-sm border border-slate-200 justify-center">
+            <button onclick="openTab('warmup')" id="btn-warmup" class="tab-btn active px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">1. Welcome 👋</button>
+            <button onclick="openTab('vocab')" id="btn-vocab" class="tab-btn px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">2. Vocabulary 🧠</button>
+            <button onclick="openTab('reading')" id="btn-reading" class="tab-btn px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">3. Reading 📖</button>
+            <button onclick="openTab('grammar')" id="btn-grammar" class="tab-btn px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">4. Grammar ⚙️</button>
+            <button onclick="openTab('speaking')" id="btn-speaking" class="tab-btn px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">5. Speaking 🗣️</button>
+            <button onclick="openTab('wrapup')" id="btn-wrapup" class="tab-btn px-6 py-3 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-indigo-50">6. Wrap-up 🏁</button>
+        </div>
+
+        <!-- TAB 1: WARM UP -->
+        <section id="warmup" class="tab-content active">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-4">Hello and Welcome! 🎉</h2>
+                    <p class="text-lg text-slate-600">I am so excited to be your new teacher for Fundamental Plus 3. Before we start working on the book, let's get to know each other!</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Teacher Intro Game -->
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm">
+                        <h3 class="text-xl font-bold text-blue-800 mb-4"><i class="fas fa-search mr-2"></i>Two Truths and a Lie: Teacher</h3>
+                        <p class="mb-4 text-slate-700">Read the three statements about me. Discuss with a partner: Which one do you think is a LIE? 🤥</p>
+                        <ul class="space-y-3 mb-6">
+                            <li class="bg-white p-3 rounded-lg shadow-sm border border-slate-200"><span class="font-bold text-indigo-600">A.</span> I have traveled to 5 different countries.</li>
+                            <li class="bg-white p-3 rounded-lg shadow-sm border border-slate-200"><span class="font-bold text-indigo-600">B.</span> My dream job when I was a child was to be an astronaut.</li>
+                            <li class="bg-white p-3 rounded-lg shadow-sm border border-slate-200"><span class="font-bold text-indigo-600">C.</span> I can speak three languages perfectly.</li>
+                        </ul>
+                        <p class="text-sm text-slate-500 italic">*Teacher will reveal the answer in class!</p>
+                    </div>
+
+                    <!-- Student Intro (Editable) -->
+                    <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 shadow-sm">
+                        <h3 class="text-xl font-bold text-orange-800 mb-4"><i class="fas fa-pencil-alt mr-2"></i>Two Truths and a Lie: YOU!</h3>
+                        <p class="mb-4 text-slate-700">Now it's your turn! Type <strong>two true facts</strong> and <strong>one lie</strong> about yourself below. When you finish, share them with the class and we will guess the lie! 🕵️‍♂️</p>
+                        <div class="space-y-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-orange-600 bg-white w-8 h-8 flex items-center justify-center rounded-lg border border-orange-200 shadow-sm shrink-0">1</span>
+                                <input type="text" class="w-full rounded-lg px-3 py-2 border border-slate-200 focus:border-orange-500 focus:outline-none shadow-sm" placeholder="Type a statement here..." autocomplete="off">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-orange-600 bg-white w-8 h-8 flex items-center justify-center rounded-lg border border-orange-200 shadow-sm shrink-0">2</span>
+                                <input type="text" class="w-full rounded-lg px-3 py-2 border border-slate-200 focus:border-orange-500 focus:outline-none shadow-sm" placeholder="Type a statement here..." autocomplete="off">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-orange-600 bg-white w-8 h-8 flex items-center justify-center rounded-lg border border-orange-200 shadow-sm shrink-0">3</span>
+                                <input type="text" class="w-full rounded-lg px-3 py-2 border border-slate-200 focus:border-orange-500 focus:outline-none shadow-sm" placeholder="Type a statement here..." autocomplete="off">
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-500 italic text-center">*Mix up the order! Don't always put the lie last.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-800 font-bold">Great to meet you all!</p>
+                        <p class="text-indigo-600 text-sm">Now that we know a little bit about each other, let's open Unit 7 and look at some vocabulary.</p>
+                    </div>
+                    <button onclick="openTab('vocab')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition">Next: Vocabulary <i class="fas fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: VOCABULARY -->
+        <section id="vocab" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-2">Unit Opener & Vocabulary 💼</h2>
+                    <p class="text-lg text-slate-600">Before we study our new words, let's open the topic!</p>
+                </div>
+
+                <!-- Unit Opener Activity -->
+                <div class="bg-gradient-to-r from-orange-50 to-yellow-50 p-8 rounded-2xl border border-orange-100 shadow-sm mb-10 max-w-4xl mx-auto">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-star text-4xl text-orange-400 mr-4"></i>
+                        <h3 class="text-2xl font-bold text-orange-800">Unit Opener: The Dream Job</h3>
+                    </div>
+                    <p class="mb-6 text-center text-slate-700 text-lg">Today we begin Unit 7. We are talking about building our futures and being "Career-Ready".</p>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-orange-400">
+                        <p class="font-bold text-slate-600 mb-2 uppercase tracking-wide text-sm">Class Discussion:</p>
+                        <p class="text-2xl text-center text-slate-700 italic my-4">"If money or school was not a problem, what would your ultimate dream job be and why?"</p>
+                    </div>
+                </div>
+
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-2">20 Words for the Future</h3>
+                    <p class="text-lg text-slate-600">Click on the cards to reveal the definitions. These are words you'll see in school and modern workplaces!</p>
+                </div>
+
+                <!-- 20 Vocabulary Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-12">
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-road text-3xl mb-2"></i><h3 class="text-lg font-bold">Career</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Career (n.)</h4><p class="text-xs">A long-term job or profession.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-graduation-cap text-3xl mb-2"></i><h3 class="text-lg font-bold">Degree</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Degree (n.)</h4><p class="text-xs">A university qualification.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-brain text-3xl mb-2"></i><h3 class="text-lg font-bold">Knowledge</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Knowledge (n.)</h4><p class="text-xs">Information you learned.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-certificate text-3xl mb-2"></i><h3 class="text-lg font-bold leading-tight">Qualifications</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Qualifications</h4><p class="text-xs">Skills suitable for a job.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-tools text-3xl mb-2"></i><h3 class="text-lg font-bold">Skill</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Skill (n.)</h4><p class="text-xs">Ability to do something well.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front"><i class="fas fa-chalkboard-teacher text-3xl mb-2"></i><h3 class="text-lg font-bold">Training</h3></div><div class="flip-card-back"><h4 class="font-bold text-sm mb-1">Training (n.)</h4><p class="text-xs">Learning skills for a job.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-users text-3xl mb-2"></i><h3 class="text-lg font-bold">Teamwork</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Teamwork (n.)</h4><p class="text-xs">Working well with others.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-puzzle-piece text-3xl mb-2"></i><h3 class="text-lg font-bold leading-tight">Problem-Solving</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Problem-Solving</h4><p class="text-xs">Finding answers to issues.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-briefcase text-3xl mb-2"></i><h3 class="text-lg font-bold">Experience</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Experience (n.)</h4><p class="text-xs">Knowledge gained by doing.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-hands-helping text-3xl mb-2"></i><h3 class="text-lg font-bold">Volunteer</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Volunteer (v/n)</h4><p class="text-xs">Working to help, without pay.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-clock text-3xl mb-2"></i><h3 class="text-lg font-bold">Part-time</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Part-time (adj)</h4><p class="text-xs">Working only a few hours.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-bullseye text-3xl mb-2"></i><h3 class="text-lg font-bold">Goal</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Goal (n.)</h4><p class="text-xs">Something you aim to achieve.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-file-alt text-3xl mb-2"></i><h3 class="text-lg font-bold">Resume / CV</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Resume (n.)</h4><p class="text-xs">Summary document of you.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-handshake text-3xl mb-2"></i><h3 class="text-lg font-bold">Interview</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Interview (n.)</h4><p class="text-xs">A formal meeting for a job.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-comments text-3xl mb-2"></i><h3 class="text-lg font-bold leading-tight">Communication</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Communication</h4><p class="text-xs">Sharing ideas clearly.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-hourglass-end text-3xl mb-2"></i><h3 class="text-lg font-bold">Deadline</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Deadline (n.)</h4><p class="text-xs">Time limit to finish a task.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-dumbbell text-3xl mb-2"></i><h3 class="text-lg font-bold">Strengths</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Strengths (n.)</h4><p class="text-xs">Things you do very well.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-level-up-alt text-3xl mb-2"></i><h3 class="text-lg font-bold">Weaknesses</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Weaknesses (n.)</h4><p class="text-xs">Things you need to improve.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-paper-plane text-3xl mb-2"></i><h3 class="text-lg font-bold">Application</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Application (n.)</h4><p class="text-xs">A formal request for a job/school.</p></div></div></div>
+                    <div class="flip-card h-40" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner"><div class="flip-card-front border-2 border-yellow-300"><i class="fas fa-user-graduate text-3xl mb-2"></i><h3 class="text-lg font-bold">Internship</h3></div><div class="flip-card-back bg-indigo-700"><h4 class="font-bold text-sm mb-1">Internship (n.)</h4><p class="text-xs">Short-term student work practice.</p></div></div></div>
+                </div>
+
+                <!-- Interactive Game -->
+                <div class="bg-indigo-50 p-8 rounded-2xl border border-indigo-100 mb-6">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-4"><i class="fas fa-gamepad mr-2"></i>Game: Lucas's Future!</h3>
+                    <p class="mb-6 text-slate-700">Test your memory! Choose the correct word from the dropdowns to complete Lucas's story about his plans.</p>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 text-lg leading-loose text-slate-700">
+                        Lucas is finishing high school and thinking about his 
+                        <select id="v-game-1" class="border border-indigo-300 rounded px-2 py-1 text-indigo-700 font-bold bg-indigo-50 cursor-pointer outline-none">
+                            <option value="">---</option><option value="career">career</option><option value="interview">interview</option><option value="deadline">deadline</option>
+                        </select>. He doesn't have much work 
+                        <select id="v-game-2" class="border border-indigo-300 rounded px-2 py-1 text-indigo-700 font-bold bg-indigo-50 cursor-pointer outline-none">
+                            <option value="">---</option><option value="training">training</option><option value="resume">resume</option><option value="experience">experience</option>
+                        </select> yet, but he loves playing online multiplayer games. This means he has great 
+                        <select id="v-game-3" class="border border-indigo-300 rounded px-2 py-1 text-indigo-700 font-bold bg-indigo-50 cursor-pointer outline-none">
+                            <option value="">---</option><option value="teamwork">teamwork</option><option value="degree">degree</option><option value="application">application</option>
+                        </select> skills! Next summer, he wants to work at an animal shelter as a 
+                        <select id="v-game-4" class="border border-indigo-300 rounded px-2 py-1 text-indigo-700 font-bold bg-indigo-50 cursor-pointer outline-none">
+                            <option value="">---</option><option value="knowledge">knowledge</option><option value="volunteer">volunteer</option><option value="strengths">strengths</option>
+                        </select> to learn more about animals. One day, he hopes to go to university and get a 
+                        <select id="v-game-5" class="border border-indigo-300 rounded px-2 py-1 text-indigo-700 font-bold bg-indigo-50 cursor-pointer outline-none">
+                            <option value="">---</option><option value="degree">degree</option><option value="skill">skill</option><option value="part-time">part-time</option>
+                        </select> in biology.
+                    </div>
+                    
+                    <div class="mt-6 flex items-center space-x-4">
+                        <button onclick="checkVocabGame()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-lg transition">Check My Answers</button>
+                        <span id="vocab-feedback" class="font-bold text-lg hidden"></span>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-800 font-bold">Excellent vocabulary work!</p>
+                        <p class="text-indigo-600 text-sm">Now let's see these words in action. Let's read an article about being prepared for the future.</p>
+                    </div>
+                    <button onclick="openTab('reading')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition">Next: Reading <i class="fas fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: READING -->
+        <section id="reading" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                <div class="flex items-center mb-6">
+                    <i class="fas fa-book-reader text-4xl text-indigo-500 mr-4"></i>
+                    <div>
+                        <h2 class="text-3xl font-bold text-indigo-700">How Career-Ready Are You?</h2>
+                        <p class="text-slate-500">Read the article below, test your understanding, and discuss with your group.</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 text-lg leading-relaxed text-slate-700 mb-10 shadow-inner">
+                    <p class="mb-4">
+                        Have you started your career yet? If you have just started working, you are probably very happy and are learning a lot about your job. However, if you have already worked for a while, you are probably thinking about how to <span class="font-bold text-indigo-600">improve</span> your career options. If you haven't started working yet, you are probably thinking about what kind of career you want. It is always a good idea to think about the next step in your working life.
+                    </p>
+                    <p class="mb-4">
+                        First, it is important to understand that being <span class="font-bold text-indigo-600">career-ready</span> refers to more than training and <span class="font-bold text-indigo-600">knowledge</span> about a job or a career. It refers to a combination of knowledge, skills, and personal characteristics.
+                    </p>
+                    <p class="mb-4">
+                        Knowledge includes the academic or technical information that you need for a career area or a specific job, but it also includes other types of knowledge. For example, you may need general math skills or a good level of English.
+                    </p>
+                    <p class="mb-4">
+                        Skills include specific technical skills, but they also include skills like using your time well, the <span class="font-bold text-indigo-600">ability</span> to communicate, and working in a team. One of the most important skills today is the ability to <span class="font-bold text-indigo-600">solve</span> problems.
+                    </p>
+                    <p class="mb-4">
+                        Finally, you need to understand what personal characteristics and personality types are ideal for different jobs and careers. Some people with excellent academic <span class="font-bold text-indigo-600">qualifications</span> are unhappy in their careers because their jobs don't really match their personalities.
+                    </p>
+                    <p>
+                        It doesn't matter if you have just graduated from high school or college, haven't graduated yet, or already have a job; you should take some time to think about your future. How career-ready are you?
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <!-- Interactive Quiz -->
+                    <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                        <h3 class="text-xl font-bold text-indigo-800 mb-4"><i class="fas fa-tasks mr-2"></i>Mini-Quiz: Vocab in Context</h3>
+                        <p class="mb-4 text-sm">Choose the best meaning for the words in bold.</p>
+
+                        <form id="reading-quiz" class="space-y-4">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">1. improve</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q1" value="a" class="text-indigo-600"><span>a. make something better</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q1" value="b" class="text-indigo-600"><span>b. understand</span></label>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">2. solve</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q2" value="a" class="text-indigo-600"><span>a. find a solution</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q2" value="b" class="text-indigo-600"><span>b. think about</span></label>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">3. career-ready</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q3" value="a" class="text-indigo-600"><span>a. prepared to work</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q3" value="b" class="text-indigo-600"><span>b. ready for college</span></label>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">4. knowledge</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q4" value="a" class="text-indigo-600"><span>a. only academic info</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q4" value="b" class="text-indigo-600"><span>b. facts you know</span></label>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">5. ability</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q5" value="a" class="text-indigo-600"><span>a. a skill</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q5" value="b" class="text-indigo-600"><span>b. a characteristic</span></label>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 text-sm">
+                                <p class="font-bold mb-2">6. qualifications</p>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q6" value="a" class="text-indigo-600"><span>a. school grades</span></label>
+                                <label class="flex items-center space-x-2 cursor-pointer"><input type="radio" name="q6" value="b" class="text-indigo-600"><span>b. skills/experience for a job</span></label>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4 pt-2">
+                                <button type="button" onclick="checkQuiz()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition text-sm">Check</button>
+                                <span id="quiz-feedback" class="font-bold text-sm hidden"></span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Conversation Section -->
+                    <div class="bg-orange-50 p-6 rounded-2xl border border-orange-100 flex flex-col h-full">
+                        <h3 class="text-xl font-bold text-orange-800 mb-4"><i class="fas fa-comments mr-2"></i>Let's Chat: Beyond the Text</h3>
+                        <p class="mb-4 text-slate-700">Discuss these questions with your partner or group. Give reasons for your answers!</p>
+                        
+                        <div class="space-y-4 flex-grow">
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-orange-400">
+                                <p class="font-bold text-slate-700">1. The Personality Match</p>
+                                <p class="text-slate-600 text-sm mt-1">The text says some people with great qualifications are unhappy because the job doesn't match their personality. Do you agree? Why or why not?</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-orange-400">
+                                <p class="font-bold text-slate-700">2. Your Characteristics</p>
+                                <p class="text-slate-600 text-sm mt-1">Think about your dream job. What specific "personal characteristics" (like patience, energy, creativity) do you need to be successful in it?</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-orange-400">
+                                <p class="font-bold text-slate-700">3. The Most Important Skill</p>
+                                <p class="text-slate-600 text-sm mt-1">The article states that problem-solving is "one of the most important skills today." In your daily life (school, gaming, family), how do you practice problem-solving?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-800 font-bold">Great reading and discussion!</p>
+                        <p class="text-indigo-600 text-sm">Now, let's unlock the grammar we need to talk about our experiences and our future.</p>
+                    </div>
+                    <button onclick="openTab('grammar')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition">Next: Grammar <i class="fas fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: GRAMMAR -->
+        <section id="grammar" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-2">Present Perfect ⏳</h2>
+                    <h3 class="text-xl text-slate-500">with <span class="font-bold text-green-500">Already</span>, <span class="font-bold text-blue-500">Just</span>, and <span class="font-bold text-red-500">Yet</span></h3>
+                </div>
+
+                <!-- Grammar Presentation (Why and How) -->
+                <div class="bg-gradient-to-r from-slate-50 to-indigo-50 p-6 rounded-2xl border border-indigo-100 mb-8">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-xl font-bold text-indigo-800 mb-3"><i class="fas fa-link mr-2"></i>Why do we use it?</h3>
+                            <p class="text-slate-700 mb-3">The Present Perfect connects the <b>past</b> to the <b>present</b>. We use it when:</p>
+                            <ul class="list-disc list-inside space-y-2 text-slate-700 ml-2">
+                                <li>We talk about life experiences (Time doesn't matter).</li>
+                                <li>An action in the past has a result <i>right now</i>.</li>
+                                <li>An action started in the past and continues today.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                            <h3 class="text-xl font-bold text-indigo-800 mb-3"><i class="fas fa-cogs mr-2"></i>How do we form it?</h3>
+                            <div class="bg-slate-100 p-3 rounded-lg font-mono text-sm text-center mb-3">
+                                <span class="text-indigo-600 font-bold">Subject</span> + <span class="text-pink-600 font-bold">have/has</span> + <span class="text-green-600 font-bold">Past Participle (V3)</span>
+                            </div>
+                            <p class="text-xs text-slate-500 text-center">*Remember: Regular verbs end in <b>-ed</b> (played, worked). Irregular verbs change (eat &rarr; <b>eaten</b>, go &rarr; <b>gone</b>).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Explanation -->
+                <h3 class="text-2xl font-bold text-indigo-800 mb-4 text-center">The Time Words</h3>
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="bg-green-50 rounded-2xl p-6 border-2 border-green-200 text-center relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-20"><i class="fas fa-check-double text-6xl text-green-500"></i></div>
+                        <h4 class="text-2xl font-black text-green-700 mb-2">ALREADY</h4>
+                        <p class="text-green-800 mb-4">Sooner than expected. It is done!</p>
+                        <p class="italic text-sm text-green-700">"I have <b>already</b> finished my homework! (It's only 4 PM!)"</p>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-6 border-2 border-blue-200 text-center relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-20"><i class="fas fa-stopwatch text-6xl text-blue-500"></i></div>
+                        <h4 class="text-2xl font-black text-blue-700 mb-2">JUST</h4>
+                        <p class="text-blue-800 mb-4">A very, very short time ago.</p>
+                        <p class="italic text-sm text-blue-700">"Careful! I have <b>just</b> washed the floor. It's wet."</p>
+                    </div>
+                    <div class="bg-red-50 rounded-2xl p-6 border-2 border-red-200 text-center relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-20"><i class="fas fa-question text-6xl text-red-500"></i></div>
+                        <h4 class="text-2xl font-black text-red-700 mb-2">YET</h4>
+                        <p class="text-red-800 mb-4">We expect it to happen, but it hasn't. (End of sentence).</p>
+                        <p class="italic text-sm text-red-700">"I haven't eaten breakfast <b>yet</b>. I'm hungry!"</p>
+                    </div>
+                </div>
+
+                <!-- ACTIVITY 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 mb-8">
+                    <h3 class="text-2xl font-bold text-indigo-800 mb-2"><i class="fas fa-pen mr-2"></i>Activity 1: Complete the Sentences</h3>
+                    <p class="mb-6 text-slate-600">Type <span class="font-bold text-green-600">already</span>, <span class="font-bold text-blue-600">just</span>, or <span class="font-bold text-red-600">yet</span> into the blanks.</p>
+
+                    <div class="grid md:grid-cols-2 gap-4 text-sm max-w-4xl mx-auto">
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">1.</span> I am not hungry. I have <input type="text" id="g1" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> eaten.</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">6.</span> A: Is the teacher here? B: Yes, he has <input type="text" id="g6" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> arrived.</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">2.</span> I haven't finished my project <input type="text" id="g2" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off">.</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">7.</span> They haven't called me <input type="text" id="g7" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off">.</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">3.</span> She has <input type="text" id="g3" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> seen that movie three times!</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">8.</span> We have <input type="text" id="g8" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> bought the tickets. (Got them weeks ago).</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">4.</span> Has the class started <input type="text" id="g4" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off">?</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">9.</span> Watch out! I have <input type="text" id="g9" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> painted that door!</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">5.</span> No need to wash the dishes. I have <input type="text" id="g5" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off"> done it.</div>
+                        <div class="flex items-center gap-2"><span class="font-bold text-slate-400">10.</span> I am stressed. I haven't started studying <input type="text" id="g10" class="quiz-input w-16 rounded px-1 py-1 text-center" autocomplete="off">.</div>
+                    </div>
+                    <div class="mt-4 text-center"><button onclick="checkGrammar1()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded-lg transition">Check Answers</button></div>
+                </div>
+
+                <!-- ACTIVITY 2 -->
+                <div class="bg-orange-50 p-8 rounded-2xl border border-orange-100 mb-8">
+                    <h3 class="text-2xl font-bold text-orange-800 mb-2"><i class="fas fa-random mr-2"></i>Activity 2: Sentence Scramble</h3>
+                    <p class="mb-6 text-slate-700">Write the sentences in the correct order in your notebook. Pay attention to where <i>already, just,</i> and <i>yet</i> go!</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-4 font-mono text-sm mb-6">
+                        <div><b>1.</b> yet / finished / haven't / I / project / the</div>
+                        <div><b>6.</b> movie / just / started / the / has</div>
+                        <div><b>2.</b> already / has / Paris / she / visited</div>
+                        <div><b>7.</b> hasn't / yet / he / called</div>
+                        <div><b>3.</b> just / have / they / arrived / home</div>
+                        <div><b>8.</b> already / I / read / that / book / have</div>
+                        <div><b>4.</b> you / yet / your / done / have / chores / ?</div>
+                        <div><b>9.</b> just / cup / a / coffee / of / had / I've</div>
+                        <div><b>5.</b> already / we / eaten / have / dinner</div>
+                        <div><b>10.</b> the / arrived / yet / mail / has / ?</div>
+                    </div>
+
+                    <div id="scramble-answers" class="hidden bg-white p-4 rounded-xl border border-orange-200 text-green-700 font-bold mb-4 text-sm grid md:grid-cols-2 gap-2">
+                        <div>1. I haven't finished the project yet.</div><div>6. The movie has just started.</div>
+                        <div>2. She has already visited Paris.</div><div>7. He hasn't called yet.</div>
+                        <div>3. They have just arrived home.</div><div>8. I have already read that book.</div>
+                        <div>4. Have you done your chores yet?</div><div>9. I've just had a cup of coffee.</div>
+                        <div>5. We have already eaten dinner.</div><div>10. Has the mail arrived yet?</div>
+                    </div>
+                    <div class="text-center"><button onclick="toggleScramble()" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg transition"><i class="fas fa-eye mr-2"></i>Reveal Answers</button></div>
+                </div>
+
+                <!-- ACTIVITY 3: Speed Run -->
+                <div class="bg-gradient-to-br from-indigo-800 to-purple-800 p-8 rounded-2xl shadow-lg text-white">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-gamepad text-5xl text-yellow-300 mb-3"></i>
+                        <h3 class="text-3xl font-extrabold">Grammar Speed Run!</h3>
+                        <p class="text-indigo-200">10 Rounds. Choose the correct grammar to complete the sentence. Can you get 10/10?</p>
+                    </div>
+
+                    <div id="game-container" class="bg-white text-slate-800 p-6 rounded-xl max-w-2xl mx-auto shadow-inner text-center">
+                        <div class="flex justify-between items-center mb-4 text-sm font-bold text-slate-500">
+                            <span>Round: <span id="game-round" class="text-indigo-600">1 / 10</span></span>
+                            <span>Score: <span id="game-score" class="text-green-500">0</span></span>
+                        </div>
+                        <h4 id="game-question" class="text-xl md:text-2xl font-bold mb-6">Loading question...</h4>
+                        <div class="space-y-3" id="game-options">
+                            <!-- Options injected by JS -->
+                        </div>
+                    </div>
+                    
+                    <div id="game-end" class="hidden text-center mt-6">
+                        <h3 class="text-4xl font-bold text-yellow-300 mb-2">Game Over!</h3>
+                        <p class="text-xl">Your final score: <span id="final-score" class="font-bold"></span>/10</p>
+                        <button onclick="initGame()" class="mt-4 bg-white text-indigo-800 hover:bg-slate-100 font-bold py-2 px-6 rounded-lg transition">Play Again</button>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-800 font-bold">You've mastered the grammar!</p>
+                        <p class="text-indigo-600 text-sm">Now it's time to put all this vocabulary and grammar into action in a real-life situation.</p>
+                    </div>
+                    <button onclick="openTab('speaking')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition">Next: Speaking <i class="fas fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: SPEAKING -->
+        <section id="speaking" class="tab-content">
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-indigo-700 mb-2"><i class="fas fa-comments text-orange-500 mr-2"></i>Career Readiness Analysis</h2>
+                    <p class="text-lg text-slate-600">Let's work together to understand what makes someone "Career-Ready".</p>
+                </div>
+
+                <!-- Part A: Interactive Sorting Challenge -->
+                <div class="bg-blue-50 p-6 rounded-2xl border border-blue-200 shadow-sm mb-10">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3">A</span>
+                        <h3 class="font-bold text-blue-800 text-xl">Interactive Sorting Challenge</h3>
+                    </div>
+                    <p class="text-slate-700 mb-4"><b>Instructions:</b> Click a skill from the bank, then click the Job box where it belongs the most. Discuss your choices with your group!</p>
+                    
+                    <!-- Skill Bank -->
+                    <div class="bg-white p-4 rounded-xl border border-blue-100 mb-6 shadow-inner text-center">
+                        <p class="font-bold text-slate-500 text-sm mb-3 uppercase tracking-wide">Skill Bank (Click to select)</p>
+                        <div id="skills-bank" class="flex flex-wrap gap-2 justify-center">
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Patience</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Problem-solving</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Empathy</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Creativity</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Math Knowledge</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Teamwork</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Organization</span>
+                            <span class="skill-pill bg-slate-100 px-4 py-2 rounded-full text-sm font-bold border border-slate-300 text-slate-700" onclick="selectSkill(this)">Communication</span>
+                        </div>
+                    </div>
+
+                    <!-- Job Zones -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-indigo-300 text-center cursor-pointer job-zone flex flex-col" onclick="moveToJob(this)">
+                            <i class="fas fa-laptop-code text-3xl text-indigo-500 mb-2"></i>
+                            <span class="font-bold text-sm text-slate-700 mb-2">Software Engineer</span>
+                            <div class="flex flex-col gap-1 mt-auto flex-grow items-center justify-end"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-green-300 text-center cursor-pointer job-zone flex flex-col" onclick="moveToJob(this)">
+                            <i class="fas fa-user-nurse text-3xl text-green-500 mb-2"></i>
+                            <span class="font-bold text-sm text-slate-700 mb-2">Nurse</span>
+                            <div class="flex flex-col gap-1 mt-auto flex-grow items-center justify-end"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-pink-300 text-center cursor-pointer job-zone flex flex-col" onclick="moveToJob(this)">
+                            <i class="fas fa-calendar-alt text-3xl text-pink-500 mb-2"></i>
+                            <span class="font-bold text-sm text-slate-700 mb-2">Event Planner</span>
+                            <div class="flex flex-col gap-1 mt-auto flex-grow items-center justify-end"></div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-purple-300 text-center cursor-pointer job-zone flex flex-col" onclick="moveToJob(this)">
+                            <i class="fas fa-paint-brush text-3xl text-purple-500 mb-2"></i>
+                            <span class="font-bold text-sm text-slate-700 mb-2">Graphic Designer</span>
+                            <div class="flex flex-col gap-1 mt-auto flex-grow items-center justify-end"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-10">
+                    <!-- Part B: Personal Inventory -->
+                    <div class="bg-orange-50 p-6 rounded-2xl border border-orange-200 shadow-sm flex flex-col">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-orange-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3">B</span>
+                            <h3 class="font-bold text-orange-800 text-xl">Personal Inventory</h3>
+                        </div>
+                        <p class="text-slate-700 mb-4">Now, think about yourself. In your notebook, write down 3 specific skills or abilities you have right now (from school, hobbies, or life).</p>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100 flex-grow">
+                            <p class="font-bold text-orange-700 mb-2">Discuss with your partner:</p>
+                            <ul class="list-disc list-inside space-y-3 text-slate-700 text-sm">
+                                <li><i>"How do you use these 3 skills in your daily life?"</i></li>
+                                <li><i>"How did you discover that you had these skills?"</i></li>
+                                <li><i>"Which of these skills will help you the most in your dream career?"</i></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Confident Communicator Box -->
+                    <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-6 rounded-2xl border border-yellow-300 shadow-md">
+                        <h3 class="text-xl font-black text-yellow-800 mb-3"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Confident Communicator</h3>
+                        <h4 class="font-bold text-yellow-700 mb-2">Keep Talking!</h4>
+                        <p class="text-sm text-yellow-900 mb-4">When we give negative answers, we usually don't just say "No". We add reasons or future plans.</p>
+                        
+                        <div class="bg-white/60 p-3 rounded-lg mb-3">
+                            <p class="text-xs font-bold text-red-600">Bad Response:</p>
+                            <p class="text-sm">"Have you graduated?"<br>"No." 🚫</p>
+                        </div>
+                        
+                        <div class="bg-white/90 p-3 rounded-lg shadow-sm border border-white">
+                            <p class="text-xs font-bold text-green-600">Good Response:</p>
+                            <p class="text-sm">"Have you graduated <b>yet</b>?"<br>"Not <b>yet</b>, but I am going to graduate this year." ✅</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part C: The Next Step / Randomizer -->
+                <div class="bg-indigo-50 p-8 rounded-2xl border border-indigo-200 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-10"><i class="fas fa-comments text-9xl text-indigo-500"></i></div>
+                    
+                    <div class="relative z-10 text-center">
+                        <div class="flex items-center justify-center mb-4">
+                            <span class="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold mr-3">C</span>
+                            <h3 class="font-bold text-indigo-900 text-2xl">The Next Step: Conversation Starter</h3>
+                        </div>
+                        <p class="text-lg text-slate-700 mb-6">Take turns! Click the button to get a random question. Ask your partner, and make sure to use <b>Already, Just,</b> or <b>Yet</b> in your answers.</p>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-indigo-100 mb-6 max-w-2xl mx-auto min-h-[120px] flex items-center justify-center">
+                            <p id="random-q-display" class="font-bold text-indigo-700 text-xl italic">Click the button to generate a question!</p>
+                        </div>
+                        
+                        <button onclick="generateQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 px-8 rounded-full shadow-md transition transform hover:scale-105 text-lg">
+                            <i class="fas fa-random mr-2"></i> Get Random Question
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-10 bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg flex justify-between items-center">
+                    <div>
+                        <p class="text-indigo-800 font-bold">Great discussions!</p>
+                        <p class="text-indigo-600 text-sm">Let's do one final activity to review everything we learned today.</p>
+                    </div>
+                    <button onclick="openTab('wrapup')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold transition">Next: Wrap-up <i class="fas fa-arrow-right ml-1"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: WRAP UP -->
+        <section id="wrapup" class="tab-content">
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-10 shadow-lg text-white text-center">
+                <i class="fas fa-flag-checkered text-6xl text-yellow-300 mb-4"></i>
+                <h2 class="text-4xl font-extrabold mb-4">Class 1 Complete!</h2>
+                <p class="text-xl text-blue-100 mb-8">You are officially on your way to becoming Career-Ready.</p>
+
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 max-w-2xl mx-auto text-left">
+                    <h3 class="text-2xl font-bold text-yellow-300 mb-4"><i class="fas fa-ticket-alt mr-2"></i>Exit Ticket</h3>
+                    <p class="mb-4 text-lg">Before you leave the class, write 3 sentences in the chat box or your notebook about your own life, career, or studies:</p>
+                    
+                    <ul class="space-y-4 text-lg font-medium">
+                        <li class="flex items-center"><span class="bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 font-bold shrink-0">1</span> Write one thing you have <b>ALREADY</b> done today.</li>
+                        <li class="flex items-center"><span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 font-bold shrink-0">2</span> Write one thing you have <b>JUST</b> done in the last few minutes.</li>
+                        <li class="flex items-center"><span class="bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 font-bold shrink-0">3</span> Write one thing you haven't done <b>YET</b> today (but you will!).</li>
+                    </ul>
+                </div>
+                
+                <p class="mt-8 font-bold text-xl">See you in Class 2! 👋</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Tab Navigation
+        function openTab(tabName) {
+            let contents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove("active");
+            }
+            let buttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+                buttons[i].classList.add("bg-slate-100", "text-slate-600");
+            }
+            document.getElementById(tabName).classList.add("active");
+            let activeBtn = document.getElementById("btn-" + tabName);
+            activeBtn.classList.add("active");
+            activeBtn.classList.remove("bg-slate-100", "text-slate-600");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Reading Quiz Logic 
+        function checkQuiz() {
+            let score = 0;
+            let answered = 0;
+            const correctAnswers = {q1: 'a', q2: 'a', q3: 'a', q4: 'b', q5: 'a', q6: 'b'};
+            for(let i=1; i<=6; i++) {
+                let q = document.querySelector(`input[name="q${i}"]:checked`);
+                if(q) {
+                    answered++;
+                    if(q.value === correctAnswers[`q${i}`]) score++;
+                }
+            }
+            let feedback = document.getElementById("quiz-feedback");
+            feedback.style.display = "inline-block";
+            if(answered < 6) {
+                feedback.innerHTML = "Answer all 6 questions!";
+                feedback.className = "font-bold text-sm ml-4 text-orange-500";
+            } else {
+                feedback.innerHTML = `Score: ${score}/6! ` + (score === 6 ? "Perfect! 🎉" : "Try again.");
+                feedback.className = "font-bold text-sm ml-4 " + (score === 6 ? "text-green-600" : "text-red-500");
+            }
+        }
+
+        // Grammar Fill-in Logic
+        function checkGrammar1() {
+            const answers = { 'g1': 'just', 'g2': 'yet', 'g3': 'already', 'g4': 'yet', 'g5': 'already', 'g6': 'just', 'g7': 'yet', 'g8': 'already', 'g9': 'just', 'g10': 'yet' };
+            for (let id in answers) {
+                let input = document.getElementById(id);
+                let val = input.value.toLowerCase().trim();
+                input.classList.remove('correct', 'incorrect');
+                if(val === answers[id]) input.classList.add('correct');
+                else if (val !== "") input.classList.add('incorrect');
+            }
+        }
+
+        // Grammar Scramble Logic
+        function toggleScramble() {
+            document.getElementById('scramble-answers').classList.toggle('hidden');
+        }
+
+        // Grammar Speed Run Game
+        const gameQuestions = [
+            { q: "I haven't done my homework ______.", options: ["already", "just", "yet"], a: "yet" },
+            { q: "Don't touch that! I have ______ painted it.", options: ["already", "just", "yet"], a: "just" },
+            { q: "We don't need to buy tickets. We have ______ bought them.", options: ["already", "just", "yet"], a: "already" },
+            { q: "Has the train arrived ______?", options: ["already", "just", "yet"], a: "yet" },
+            { q: "She ______ graduated from university.", options: ["have just", "has just", "just has"], a: "has just" },
+            { q: "They ______ finished their training yet.", options: ["haven't", "hasn't", "don't"], a: "haven't" },
+            { q: "I am full. I have ______ eaten a big pizza.", options: ["already", "yet", "justing"], a: "already" },
+            { q: "______ you sent the email yet?", options: ["Has", "Have", "Are"], a: "Have" },
+            { q: "He has just ______ home.", options: ["arrive", "arriving", "arrived"], a: "arrived" },
+            { q: "I haven't ______ my resume to the boss yet.", options: ["give", "gave", "given"], a: "given" }
+        ];
+        
+        let currentRound = 0, gameScore = 0;
+
+        function initGame() {
+            currentRound = 0; gameScore = 0;
+            document.getElementById('game-end').classList.add('hidden');
+            document.getElementById('game-container').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if(currentRound >= 10) return endGame();
+            document.getElementById('game-round').innerText = (currentRound + 1) + " / 10";
+            document.getElementById('game-score').innerText = gameScore;
+            document.getElementById('game-question').innerText = gameQuestions[currentRound].q;
+            
+            let optionsHtml = "";
+            gameQuestions[currentRound].options.forEach(opt => {
+                optionsHtml += `<button onclick="checkGameAnswer('${opt}')" class="w-full bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-900 border border-indigo-200 font-bold py-3 px-4 rounded-lg transition text-lg">${opt}</button>`;
+            });
+            document.getElementById('game-options').innerHTML = optionsHtml;
+        }
+
+        function checkGameAnswer(answer) {
+            if(answer === gameQuestions[currentRound].a) gameScore++;
+            currentRound++; loadQuestion();
+        }
+
+        function endGame() {
+            document.getElementById('game-container').classList.add('hidden');
+            document.getElementById('game-end').classList.remove('hidden');
+            document.getElementById('final-score').innerText = gameScore;
+        }
+
+        window.onload = initGame;
+
+        // Vocab Lucas Game Logic
+        function checkVocabGame() {
+            let score = 0;
+            const answers = { 'v-game-1': 'career', 'v-game-2': 'experience', 'v-game-3': 'teamwork', 'v-game-4': 'volunteer', 'v-game-5': 'degree' };
+            for (let id in answers) {
+                let el = document.getElementById(id);
+                el.classList.remove('bg-green-100', 'text-green-700', 'border-green-400', 'bg-red-100', 'text-red-700', 'border-red-400');
+                if(el.value === answers[id]) { score++; el.classList.add('bg-green-100', 'text-green-700', 'border-green-400'); } 
+                else if (el.value !== "") { el.classList.add('bg-red-100', 'text-red-700', 'border-red-400'); }
+            }
+            let fb = document.getElementById("vocab-feedback");
+            fb.style.display = "block";
+            fb.className = "font-bold text-lg block ml-4 " + (score === 5 ? "text-green-600" : "text-orange-500");
+            fb.innerHTML = score === 5 ? "Perfect! 5/5 🎉 Lucas is ready!" : `You got ${score}/5. Try checking the red ones!`;
+        }
+
+        // Interactive Sorting Logic
+        let selectedSkill = null;
+        function selectSkill(el) {
+            // Deselect previous
+            if(selectedSkill) selectedSkill.classList.remove('ring-4', 'ring-indigo-400', 'bg-indigo-100');
+            // Select new
+            selectedSkill = el;
+            selectedSkill.classList.add('ring-4', 'ring-indigo-400', 'bg-indigo-100');
+        }
+        function moveToJob(jobZone) {
+            if(!selectedSkill) return; // Do nothing if no skill selected
+            
+            // Get the container for pills inside the job zone (the div at the bottom)
+            let targetContainer = jobZone.querySelector('div');
+            
+            // Move it and restyle
+            targetContainer.appendChild(selectedSkill);
+            selectedSkill.classList.remove('ring-4', 'ring-indigo-400', 'bg-indigo-100');
+            selectedSkill.classList.add('w-full', 'mb-1', 'bg-white', 'shadow-sm'); // Make it fit nicely in the box
+            selectedSkill = null;
+        }
+
+        // Random Question Generator Logic
+        const conversationQuestions = [
+            "What is a skill you haven't learned yet, but want to?",
+            "Have you already decided what your dream job is?",
+            "What is something difficult you have just finished doing?",
+            "Have you ever had a formal interview yet?",
+            "What is a hobby you have already tried, but didn't like?",
+            "Have you just started learning anything new outside of English?",
+            "What qualifications haven't you gotten yet for your dream job?",
+            "What is the best teamwork experience you have already had?"
+        ];
+
+        function generateQuestion() {
+            const randIndex = Math.floor(Math.random() * conversationQuestions.length);
+            const displayObj = document.getElementById('random-q-display');
+            
+            // Add a little animation effect
+            displayObj.style.opacity = 0;
+            setTimeout(() => {
+                displayObj.innerText = `"${conversationQuestions[randIndex]}"`;
+                displayObj.style.opacity = 1;
+            }, 200);
+            displayObj.style.transition = "opacity 0.2s ease-in-out";
+        }
+    </script>
+</body>
+</html>
